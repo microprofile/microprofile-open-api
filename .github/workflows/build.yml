@@ -12,10 +12,10 @@ jobs:
     name: build with jdk ${{matrix.java}}
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         name: checkout
 
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@v6.3.0
         name: set up jdk ${{matrix.java}}
         with:
           java-version: ${{matrix.java}}
