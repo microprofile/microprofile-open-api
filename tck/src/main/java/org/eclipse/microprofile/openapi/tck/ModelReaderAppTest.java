@@ -97,6 +97,7 @@ public class ModelReaderAppTest extends AppTestBase {
 
         String url = "https://{username}.gigantic-server.com:{port}/{basePath}";
         String serverPath = "servers.find { it.url == '" + url + "' }";
+        vr.body(serverPath + ".name", equalTo("production"));
         vr.body(serverPath + ".description", equalTo("The production API server"));
         vr.body(serverPath + ".variables", aMapWithSize(4));
         vr.body(serverPath + ".variables.username.description", equalTo("Reviews of the app by users"));

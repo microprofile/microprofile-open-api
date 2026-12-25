@@ -53,6 +53,7 @@ public class StaticDocumentTest extends AppTestBase {
         vr.body("servers", hasSize(1));
         vr.body("servers.find{ it.description == 'MySimpleAPI' }.url",
                 equalTo("https:///MySimpleAPI/1.0.0"));
+        vr.body("servers[0].name", equalTo("simple"));
 
         vr.body("info.description", equalTo("This is a simple API"));
         vr.body("info.version", equalTo("1.0.0"));

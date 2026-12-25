@@ -94,7 +94,7 @@ import jakarta.ws.rs.core.MediaType;
                    }),
                    servers = {
                            @Server(url = "https://{username}.gigantic-server.com:{port}/{basePath}",
-                                   description = "The production API server",
+                                   name = "production", description = "The production API server",
                                    variables = {
                                            @ServerVariable(name = "username",
                                                            description = "Reviews of the app by users",
@@ -109,7 +109,8 @@ import jakarta.ws.rs.core.MediaType;
                                            @ServerVariable(name = "basePath", defaultValue = "v2")
                                    },
                                    extensions = @Extension(name = "x-server", value = "test-server")),
-                           @Server(url = "https://test-server.com:80/basePath", description = "The test API server")
+                           @Server(url = "https://test-server.com:80/basePath", name = "test",
+                                   description = "The test API server")
                    },
                    webhooks = {
                            @PathItem(name = "bookingEvent",

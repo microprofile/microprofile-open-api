@@ -1686,6 +1686,11 @@ public class ModelConstructionTest extends Arquillian {
     @Test
     public void serverTest() {
         Server server = processConstructible(Server.class);
+        assertNull(server.getName());
+        server.setName("production");
+        assertEquals(server.getName(), "production");
+        checkSameObject(server, server.name("test"));
+        assertEquals(server.getName(), "test");
 
         final ServerVariable sv1 = createConstructibleInstance(ServerVariable.class);
         server.setVariables(Collections.singletonMap("var1", sv1));

@@ -25,7 +25,7 @@ import org.eclipse.microprofile.openapi.models.Extensible;
 /**
  * An object representing a server.
  *
- * @see <a href="https://spec.openapis.org/oas/v3.1.0.html#server-object">OpenAPI Specification Server Object</a>
+ * @see <a href="https://spec.openapis.org/oas/v3.2.0.html#server-object">OpenAPI Specification Server Object</a>
  */
 public interface Server extends Constructible, Extensible<Server> {
 
@@ -34,7 +34,7 @@ public interface Server extends Constructible, Extensible<Server> {
      * <p>
      * This URL supports Server Variables and MAY be relative, to indicate that the host location is relative to the
      * location where the OpenAPI definition is being served. Variable substitutions will be made when a variable is
-     * named enclosed in curly brackets.
+     * named enclosed in curly brackets. Query strings and fragments MUST NOT be included in the URL.
      * </p>
      * <p>
      * This is a REQUIRED property.
@@ -50,7 +50,7 @@ public interface Server extends Constructible, Extensible<Server> {
      * <p>
      * This URL supports Server Variables and MAY be relative, to indicate that the host location is relative to the
      * location where the OpenAPI definition is being served. Variable substitutions will be made when a variable is
-     * named enclosed in curly brackets.
+     * named enclosed in curly brackets. Query strings and fragments MUST NOT be included in the URL.
      * </p>
      * <p>
      * This is a REQUIRED property.
@@ -67,7 +67,7 @@ public interface Server extends Constructible, Extensible<Server> {
      * <p>
      * This URL supports Server Variables and MAY be relative, to indicate that the host location is relative to the
      * location where the OpenAPI definition is being served. Variable substitutions will be made when a variable is
-     * named enclosed in curly brackets.
+     * named enclosed in curly brackets. Query strings and fragments MUST NOT be included in the URL.
      * </p>
      * <p>
      * This is a REQUIRED property.
@@ -116,6 +116,36 @@ public interface Server extends Constructible, Extensible<Server> {
      */
     default Server description(String description) {
         setDescription(description);
+        return this;
+    }
+
+    /**
+     * Returns an optional unique name to refer to the host designated by the URL.
+     *
+     * @return a unique name for the host, or {@code null} if not set
+     * @since 4.3
+     */
+    String getName();
+
+    /**
+     * Sets an optional unique name to refer to the host designated by the URL.
+     *
+     * @param name
+     *            a unique name for the host
+     * @since 4.3
+     */
+    void setName(String name);
+
+    /**
+     * Sets an optional unique name to refer to the host designated by the URL.
+     *
+     * @param name
+     *            a unique name for the host
+     * @return the current Server instance
+     * @since 4.3
+     */
+    default Server name(String name) {
+        setName(name);
         return this;
     }
 

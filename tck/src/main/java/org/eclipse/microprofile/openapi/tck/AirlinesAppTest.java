@@ -111,6 +111,7 @@ public class AirlinesAppTest extends AppTestBase {
         String url = "https://{username}.gigantic-server.com:{port}/{basePath}";
         String serverPath = "servers.find { it.url == '" + url + "' }";
         vr.body(serverPath + ".description", equalTo("The production API server"));
+        vr.body(serverPath + ".name", equalTo("production"));
         vr.body(serverPath + ".variables", aMapWithSize(4));
         vr.body(serverPath + ".variables.username.description", equalTo("Reviews of the app by users"));
         vr.body(serverPath + ".variables.username.default", equalTo("user1"));
@@ -145,6 +146,7 @@ public class AirlinesAppTest extends AppTestBase {
         url = "{protocol}://test-server.com";
         serverPath = "paths.'/reviews/{id}'.delete.servers.find { it.url == '" + url + "' }";
         vr.body(serverPath + ".description", equalTo("The production API server"));
+        vr.body(serverPath + ".name", equalTo("production"));
         vr.body(serverPath + ".variables", aMapWithSize(1));
         vr.body(serverPath + ".variables.protocol.default", equalTo("https"));
         vr.body(serverPath + ".variables.protocol.enum", containsInAnyOrder("http", "https"));

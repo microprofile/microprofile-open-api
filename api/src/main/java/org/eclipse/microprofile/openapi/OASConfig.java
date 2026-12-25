@@ -75,6 +75,8 @@ public final class OASConfig {
     /**
      * Configuration property to specify the list of global servers that provide connectivity information.
      *
+     * <p>
+     * The server {@code name} is not supported by this configuration property; only the server URL can be configured.
      */
     public static final String SERVERS = "mp.openapi.servers";
 
@@ -82,12 +84,16 @@ public final class OASConfig {
      * Prefix of the configuration property to specify an alternative list of servers to service all operations in a
      * path.
      *
+     * <p>
+     * The server {@code name} is not supported by this configuration property; only the server URL can be configured.
      */
     public static final String SERVERS_PATH_PREFIX = "mp.openapi.servers.path.";
 
     /**
      * Prefix of the configuration property to specify an alternative list of servers to service an operation.
      *
+     * <p>
+     * The server {@code name} is not supported by this configuration property; only the server URL can be configured.
      */
     public static final String SERVERS_OPERATION_PREFIX = "mp.openapi.servers.operation.";
 

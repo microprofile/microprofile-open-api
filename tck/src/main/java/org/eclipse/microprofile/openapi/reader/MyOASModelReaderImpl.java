@@ -77,7 +77,7 @@ public class MyOASModelReaderImpl implements OASModelReader {
                 .servers(new ArrayList<Server>())
                 .addServer(OASFactory.createObject(Server.class)
                         .url("https://{username}.gigantic-server.com:{port}/{basePath}")
-                        .description("The production API server")
+                        .name("production").description("The production API server")
                         .addVariable("username", OASFactory.createObject(ServerVariable.class)
                                 .defaultValue("user1")
                                 .description("Reviews of the app by users")

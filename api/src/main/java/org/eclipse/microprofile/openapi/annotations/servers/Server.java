@@ -42,7 +42,7 @@ import org.eclipse.microprofile.openapi.annotations.extensions.Extension;
  * {@link org.eclipse.microprofile.openapi.annotations.servers.Servers Servers} annotation are specified on the same
  * type, the server definitions will be combined.
  *
- * @see <a href= "https://spec.openapis.org/oas/v3.1.0.html#server-object"> OpenAPI Specification Server Object</a>
+ * @see <a href= "https://spec.openapis.org/oas/v3.2.0.html#server-object"> OpenAPI Specification Server Object</a>
  **/
 @Target({ElementType.TYPE, ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
@@ -52,7 +52,8 @@ public @interface Server {
     /**
      * A URL to the target host. This URL supports Server Variables and may be relative, to indicate that the host
      * location is relative to the location where the OpenAPI definition is being served. Variable substitutions will be
-     * made when a variable is named in {brackets}. This is a REQUIRED property.
+     * made when a variable is named in {brackets}. Query strings and fragments MUST NOT be included in the URL. This is
+     * a REQUIRED property.
      *
      * @return URL to the target host
      **/
@@ -65,6 +66,14 @@ public @interface Server {
      * @return description of the host designated by URL
      **/
     String description() default "";
+
+    /**
+     * An optional unique name to refer to the host designated by the URL.
+     *
+     * @return a unique name for the host
+     * @since 4.3
+     */
+    String name() default "";
 
     /**
      * An array of variables used for substitution in the server's URL template.
