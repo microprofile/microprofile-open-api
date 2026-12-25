@@ -15,7 +15,9 @@ package org.eclipse.microprofile.openapi.tck;
 
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.nullValue;
 
 import org.jboss.arquillian.container.test.api.Deployment;
 import org.jboss.shrinkwrap.api.ShrinkWrap;
@@ -39,6 +41,7 @@ public class OASConfigServersTest extends AppTestBase {
         vr = callEndpoint(type);
 
         vr.body("servers.findAll { it }.url", hasSize(2));
+        vr.body("servers.findAll { it }.name", everyItem(nullValue()));
         vr.body("servers.findAll { it }.url", containsInAnyOrder("https://xyz.com/v1", "https://abc.com/v1"));
 
         vr.body("paths.'/bookings/{id}'.servers.findAll { it }.url", hasSize(2));

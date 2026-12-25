@@ -146,6 +146,8 @@ Prefix of the configuration property to specify an alternative list of servers t
 Operations that want to specify an alternative list of servers must define an `operationId`, a unique string used to identify the operation. For example,
 `mp.openapi.servers.operation.getBooking=https://abc.io/v1`
 
+The `name` field of a Server Object is not supported by the `mp.openapi.servers`, `mp.openapi.servers.path.<path>` or `mp.openapi.servers.operation.<operationId>` configuration properties; only the server URL can be configured using these properties.
+
 `mp.openapi.schema.`::
 Prefix of the configuration property to specify a schema for a specific class, in JSON format.
 The remainder of the property key must be the fully-qualified class name. The value must be a valid OpenAPI schema object, 
@@ -403,6 +405,8 @@ post:
 ===== Servers
 
 .Sample 1 - Extended Server scenarios
+When servers from different sources are merged, the `name` of a server is retained with that server. Server names must be unique within the list of servers in which they appear.
+
 [source,Java]
 ----
 @OpenAPIDefinition(
@@ -471,7 +475,7 @@ public class ServersResource {
 openapi: 3.1.0
 servers:
 - url: http://{var1}.definition1/{var2}
-  description: definition server 1
+    description: definition server 1
   variables:
     var1:
       description: var 1
